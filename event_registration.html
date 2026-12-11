@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Registration Form</title>
+<style>
+body { font-family: Arial; background: lightblue; text-align: center; }
+form { background: white; padding: 20px; margin: 30px auto; max-width: 350px; border-radius: 10px; }
+input, select, button { padding: 10px; margin: 8px; width: 85%; }
+button { background: green; color: white; border: none; }
+</style>
+</head>
+<body>
+<h1>Event Registration Form</h1>
+<form id="myForm">
+<input type="text" id="name" placeholder="Your name" required minlength="3">
+<input type="email" id="email" placeholder="Your email" required>
+<input type="number" id="age" placeholder="Your age" required min="10" max="25">
+<select id="event" required>
+<option value="">Choose an event</option>
+<option value="Sports Day">Sports Day</option>
+<option value="Music Day">Music Day</option>
+<option value="Art Day">Art Day</option>
+</select>
+<button type="submit">Register</button>
+</form>
+<p id="message"></p>
+<script>
+let form = document.getElementById("myForm");
+
+form.onsubmit = function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let chosenEvent = document.getElementById("event").value;
+    let message = document.getElementById("message");
+
+    try {
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+        if (name.length < 3) {
+            throw "Name must have at least 3 letters.";
+        }
+        if (age < 10 || age > 25) {
+            throw "Age must be between 10 and 25.";
+        }
+        if (chosenEvent == "") {
+            throw "Please choose an event.";
+        }
+
+        message.innerHTML = "Registration successful! Loading pass...";
+        message.style.color = "green";
+
+        setTimeout(function() {
+            let pass = Math.floor(Math.random() * 10000);
+            message.innerHTML = "Your event pass number is: " + pass;
+        }, 2000);
+
+    } catch (error) {
+        message.innerHTML = error;
+        message.style.color = "red";
+    }
+};
+</script>
+</body>
+</html>

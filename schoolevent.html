@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School Event Data Viewer</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+
+        #result {
+            background-color: white;
+            padding: 20px;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>School Event Data Viewer</h1>
+
+    <button onclick="loadEvent()">Load Event</button>
+
+    <p id="result">Waiting for data...</p>
+
+    <script>
+
+        // Event data
+        let event = {
+            name: "Sports Day",
+            date: "20 December",
+            place: "School Field"
+        };
+
+        // Load data using a callback
+        function getEvent(callback) {
+            setTimeout(function() {
+                callback(JSON.stringify(event));
+            }, 2000);
+        }
+
+        // Display event
+        async function loadEvent() {
+
+            document.getElementById("result").innerHTML =
+                "Loading...";
+
+            let data = await new Promise(function(resolve) {
+                getEvent(resolve);
+            });
+
+            let eventData = JSON.parse(data);
+
+            document.getElementById("result").innerHTML =
+                "Event: " + eventData.name + "<br>" +
+                "Date: " + eventData.date + "<br>" +
+                "Place: " + eventData.place;
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Restaurant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #fff8f0;
+            color: #333;
+            text-align: center;
+        }
+        header {
+            background: #8b2e1c;
+            color: white;
+            padding: 30px;
+        }
+        section {
+            padding: 25px;
+        }
+        .menu, .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .item {
+            background: white;
+            padding: 15px;
+            width: 180px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px #ddd;
+        }
+        .food {
+            font-size: 55px;
+        }
+        footer {
+            background: #8b2e1c;
+            color: white;
+            padding: 15px;
+        }
+        button {
+            background: #f2a65a;
+            border: 0;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Delicious Restaurant</h1>
+        <p>Fresh food, happy moments!</p>
+        <button onclick="showMessage()">Visit Us</button>
+    </header>
+
+    <section>
+        <h2>About Us</h2>
+        <p>Welcome to Delicious Restaurant. We serve tasty food made with fresh ingredients.</p>
+    </section>
+
+    <section>
+        <h2>Our Menu</h2>
+        <div class="menu">
+            <div class="item">
+                <div class="food">🍕</div>
+                <h3>Pizza</h3>
+                <p>Rs 350</p>
+            </div>
+            <div class="item">
+                <div class="food">🍔</div>
+                <h3>Burger</h3>
+                <p>Rs 250</p>
+            </div>
+            <div class="item">
+                <div class="food">🍝</div>
+                <h3>Pasta</h3>
+                <p>Rs 300</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Our Food Gallery</h2>
+        <div class="gallery">
+            <div class="item"><div class="food">🍟</div><p>French Fries</p></div>
+            <div class="item"><div class="food">🥗</div><p>Fresh Salad</p></div>
+            <div class="item"><div class="food">🍰</div><p>Chocolate Cake</p></div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Contact Us</h2>
+        <p>Email: delicious@example.com</p>
+        <p>Phone: 123-4567</p>
+    </section>
+
+    <footer>
+        <p>© 2026 Delicious Restaurant</p>
+    </footer>
+
+    <script>
+        function showMessage() {
+            alert("Thank you for visiting Delicious Restaurant!");
+        }
+    </script>
+
+</body>
+</html>

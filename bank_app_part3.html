@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bank App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: lightblue;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .bank {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px gray;
+        }
+
+        h1 {
+            color: blue;
+            text-transform: uppercase;
+        }
+
+        label {
+            display: block;
+            margin: 15px;
+            text-decoration: underline;
+        }
+
+        .balance {
+            color: green;
+            font-size: 25px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+        }
+
+        button {
+            padding: 10px;
+            margin: 8px;
+            color: white;
+            border: none;
+            box-shadow: 0 3px 6px gray;
+            cursor: pointer;
+        }
+
+        #credit {
+            background: green;
+        }
+
+        #debit {
+            background: red;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bank">
+        <h1>My Bank</h1>
+
+        <label>Account Balance</label>
+        <p class="balance" id="balance">1000</p>
+
+        <label>Enter Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <br><br>
+        <button id="credit">Credit</button>
+        <button id="debit">Debit</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        var balance = 1000;
+
+        // Helper functions
+        function getBalance() {
+            return Number(document.getElementById("balance").innerText);
+        }
+
+        function showBalance(value) {
+            document.getElementById("balance").innerText = value;
+        }
+
+        function getAmount() {
+            return Number(document.getElementById("amount").value);
+        }
+
+        function showMessage(text) {
+            document.getElementById("message").innerText = text;
+        }
+
+        // Credit button
+        document.getElementById("credit").addEventListener("click", function() {
+            var input = document.getElementById("amount").value;
+            var amount = getAmount();
+
+            if (input == "") {
+                showMessage("Please enter an amount.");
+            } else if (amount <= 0) {
+                showMessage("Amount must be greater than zero.");
+            } else {
+                var newBalance = getBalance() + amount;
+                showBalance(newBalance);
+                showMessage("Money added successfully!");
+            }
+        });
+
+        // Debit button
+        document.getElementById("debit").addEventListener("click", function() {
+            var input = document.getElementById("amount").value;
+            var amount = getAmount();
+            var currentBalance = getBalance();
+
+            if (input == "") {
+                showMessage("Please enter an amount.");
+            } else if (amount <= 0) {
+                showMessage("Amount must be greater than zero.");
+            } else if (amount > currentBalance) {
+                showMessage("Not enough money in your account.");
+            } else {
+                showBalance(currentBalance - amount);
+                showMessage("Money withdrawn successfully!");
+            }
+        });
+    </script>
+
+</body>
+</html>
